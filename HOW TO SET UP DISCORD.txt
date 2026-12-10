@@ -1,0 +1,27 @@
+HOW TO SET UP DISCORD (about 2 minutes, phone or PC)
+====================================================
+
+1. Make a private server just for this:
+   In Discord tap the + (Add a Server) > Create My Own > For me and my friends,
+   give it any name (e.g. "Pet Alerts").
+
+2. Make a webhook (a link the watcher can post to):
+   Server name > Settings > Integrations > Webhooks > New Webhook.
+   Pick the channel it posts in (e.g. #general), then tap "Copy Webhook URL".
+   (On phone: Server Settings > Integrations > Webhooks works the same way.)
+
+3. Open pet_alert_settings.txt in Notepad and paste the link after "discord:"
+   so the line looks like:
+       discord: https://discord.com/api/webhooks/1234.../AbCd...
+   Save the file.
+
+4. Test it: double-click "Test Discord.bat".
+   You should get a test list line and a test @everyone ping on your phone.
+
+5. Make sure your phone buzzes for pings:
+   - Discord app notifications are allowed in your phone settings.
+   - Long-press the server > Notifications: "All Messages" or "Only @mentions"
+     both work. Normal spawns are sent silently, so they never buzz;
+     priority pets use @everyone, so they always do.
+
+Keep the webhook link private: anyone who has it can post in that channel.

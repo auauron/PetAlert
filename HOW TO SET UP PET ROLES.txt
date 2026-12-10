@@ -1,0 +1,50 @@
+HOW TO SET UP PET ROLES (about 3 minutes, on a PC)
+==================================================
+
+What you get: a role for each pet (@Seraph Hydra, @Halo Lion, ...) and a
+#pick-your-pets channel. People react there with a pet to get its role, and take
+the reaction away to drop it. When a pet spawns, only its role gets pinged
+instead of @everyone. Pet Alert makes the roles, the pet emojis (from the
+pictures it saved from the Index) and the channel by itself.
+
+1. Make the bot
+   Open https://discord.com/developers/applications in a browser and log in
+   with your Discord account.
+   Press "New Application", call it "Pet Alert", tick the box, press Create.
+
+2. Copy its token
+   In the menu on the left press "Bot".
+   Press "Reset Token", confirm, then "Copy".
+   The token works like a password for the bot: never share it or post it.
+   (On the same page you can switch off "Public Bot", so nobody else can add
+   it to their server. You can still add it to yours.)
+
+3. Give the token to Pet Alert
+   Open pet_alert_settings.txt in Notepad. Paste the token after "bot_token:",
+   so the line looks like:
+       bot_token: MTIzNDU2Nzg5...
+   Save the file.
+
+4. Add the bot to your server
+   Within about 15 seconds Pet Alert posts a link in your alerts channel
+   ("One more step for pet roles"). It also shows the link in its window.
+   Open it, check that your server is selected, and press Authorize.
+
+5. Done
+   Within a minute you'll see the new roles, the #pick-your-pets channel and
+   its message. React with the pets you want too: these pets no longer
+   ping @everyone, only the people who picked them.
+   The new channel appears at the bottom of the channel list; drag it up if you like.
+
+Good to know
+ * Which pets can be picked, and which sizes count, is set by the "role:" lines
+   in pet_alert_settings.txt. Add or remove lines any time; the pick message
+   updates by itself. Removing a line stops its pings; the Discord role itself
+   stays until you delete it in Server Settings > Roles.
+ * The bot works through Pet Alert on your PC, so roles only change while
+   Pet Alert is running. It shows as "offline" in the member list. That's normal.
+ * Tell your members to set the server's notifications to "Only @mentions":
+   then their phone only buzzes for the pets they picked. Everything else
+   is posted silently.
+ * A pet with no picture yet gets a normal emoji. Once you open the Index
+   with that pet in it, its picture is saved and becomes its emoji.

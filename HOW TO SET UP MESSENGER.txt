@@ -1,0 +1,90 @@
+HOW TO SET UP MESSENGER (about 15 minutes, on a PC, all free)
+=============================================================
+
+Pet Alert sends your Messenger alerts through a Facebook Page you make. Facebook doesn't let
+programs message you as a normal person - only as a Page.
+
+Meta renames these screens now and then. If a button is called something a little different,
+pick the closest one - or take a screenshot and ask.
+
+
+A) MAKE A FACEBOOK PAGE (2 minutes)
+
+1. On facebook.com, open the menu > Pages > Create new Page
+   (or go straight to facebook.com/pages/create).
+2. Page name: Pet Alert (any name works). Category: type "Video game" and pick it.
+3. Press Create Page. Skip the rest (picture, invite friends...) with Next / Skip.
+
+
+B) MAKE A META APP (5 minutes)
+
+4. Go to developers.facebook.com and log in with the same Facebook account.
+   First time only: press Get Started and follow it (it may ask to confirm your phone or email).
+5. Press My Apps > Create App.
+   - App name: Pet Alert. Next.
+   - Use case: pick "Engage with customers on Messenger from Meta"
+     (if you don't see it, look under "Other" or a "Business messaging" filter). Next.
+   - If it asks about a business portfolio: "I don't want to connect a business portfolio yet". Next.
+   - Press Create app / Go to dashboard (type your Facebook password if it asks).
+
+
+C) CONNECT YOUR PAGE AND COPY THE TOKEN (3 minutes)
+
+6. In your app's dashboard, open the Messenger settings:
+   Use cases > Customize (next to the Messenger use case) > Messenger API Settings
+   (in the older layout: Messenger > Settings in the left menu).
+7. Find "Generate access tokens" (or "Access Tokens" / "Token Generation").
+   Press Connect (or "Add or remove Pages"), pick your Pet Alert Page and allow everything it asks.
+8. Next to your Page press Generate, tick "I understand", then Copy the token.
+   It's only shown once - if you lose it, just press Generate again.
+   Skip the webhook part: Pet Alert doesn't need it.
+9. Leave the app in Development mode (don't publish it). Then only you and the people you
+   add as testers (part E) can get messages from your Page.
+   You don't need to add any other permissions - "pages_messaging" is enough.
+
+
+D) CONNECT PET ALERT (2 minutes)
+
+10. Open the Pet Alert app > Messenger and paste the token into "Page token".
+11. On your phone, open Messenger, search for your Page (Pet Alert) and send it any message,
+    like "hi".
+12. Back in the Pet Alert app, press Connect & test. You get a test message and a sample
+    alert from your Page.
+13. Make sure your phone buzzes for it: in Messenger, open the chat with your Page and check
+    it isn't muted.
+
+
+E) ADD YOUR BROTHER OR A FRIEND (2 minutes each)
+
+While your app is in Development mode, Facebook only lets your Page message people who have
+a role on the app. A "Tester" role is enough:
+
+14. On developers.facebook.com open your app > App roles > Roles > Add People (or Add Testers).
+    Pick "Tester", type their Facebook name (or profile link) and press Add.
+15. They accept: on Facebook > Settings > Apps and websites (or developers.facebook.com/requests)
+    they press Accept. If it asks them to register as a developer, they can follow it - it's free.
+16. Send them your Page's link: Pet Alert app > Messenger > Link for friends > Copy link.
+    They open it, and it starts a chat with your Page - they send it any message ("hi").
+    (Searching for a new Page in Messenger often doesn't find it - the link always works.)
+17. Within 5 minutes Pet Alert says hello to them, and they get the same priority pings as you.
+    The Pet Alert app > Messenger > People shows everyone and whether their alerts are on.
+
+Someone who messages your Page without being a tester shows up in People as "Not a tester
+yet" - add them (step 14) and it starts by itself.
+They can send STOP to the Page to stop their messages, and START to get them back.
+The switch next to each person in the app turns them off from your side.
+Everyone has their own 24 hours (see EVERY DAY), and gets their own reminder.
+
+To let ANYONE get alerts without being a tester, Meta has to approve your app (App Review +
+Business Verification with official business papers). Not worth it for a few people - and
+Discord with #pick-your-pets already works for everyone.
+
+
+EVERY DAY
+
+Facebook only lets your Page message someone for 24 hours after their last message to it.
+About 3 hours before that ends, Pet Alert asks them for a reply in Messenger. Reply anything
+("ok" is fine) and it's on for another 24 hours. If you miss yours, Discord tells you Messenger
+alerts are paused - send the Page any message and they're back (within 5 minutes).
+
+Keep the Page token private: anyone who has it can send messages as your Page.

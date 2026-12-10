@@ -1,0 +1,17 @@
+# Only these files go on GitHub. Everything else stays on this PC - above all
+# pet_alert_settings.txt (tokens, Discord link, server link), pet_alert_roles.json,
+# pet_alert_messenger.json, the logs and the brother's zip.
+*
+!.gitignore
+!README.md
+!pet_alert.py
+!pet_alert_app.py
+!Pet Alert.bat
+!Start Pet Alert.bat
+!Test Discord.bat
+!pet_info.txt
+!HOW TO SET UP DISCORD.txt
+!HOW TO SET UP PET ROLES.txt
+!HOW TO SET UP MESSENGER.txt
+!pet_pictures/
+!pet_pictures/*.png

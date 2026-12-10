@@ -1,0 +1,44 @@
+# Pet info for Pet Alert: what each pet's ability does.
+# Shown under the pet on its spawn posts in Discord. Pets not listed have no ability.
+# A line on its own is a place; under it, one pet per line:  Pet name - ability
+# Edit any time (save the file and it's picked up within a few seconds).
+
+ELYSIUM
+Seraph Hydra - 20s float at half stamina and 2x luck (depends on mutation might increase more)
+Angel Bunny - A Cloud to rest on
+EVENT HORIZON
+Singularity Scorpion - Warp to your highest island
+NEBULA DRIFT
+Nebula Leviathan - Swallow up to 3 nearby pets
+THE COSMOS
+Galaxy Dragon - 3x Luck for 10mins
+Starfall Kitsune - A star becomes a pet only you can catch
+MOON GATE
+Moon Wyrm - Send your carried pets home
+AURORA VEIL
+Borealis Stag - Refill 40% stamina for everyone
+SUMMIT CROWN
+Celestial Lóng- 5 pets grow and Follow you
+Solar Roc - 15s of 2x speed almost no stamina
+SUNSPIRE
+Phoenix - Huge 1s speed burst (no steering)
+TEMPEST
+Dragon - 2x luck on everypet you bring home
+Void Raven - teleport far forward
+VEIL CLOUDS
+Moon Moth - lure nearby pets to you
+HIGH BLUE
+Pegasus - Fly home super fast
+THUNDERHEAD
+Eagle - Burst straight up
+Thunder Bat - Your attack hits drain Stamina
+Feathered Serpent - Leave a wind current behind you
+CLOUD SEA
+Sky Whale - Big Gulp (always on) carry 1 extra pet
+PUFF LAYER
+Cloud Sheep - Pets nearby sleep and slowly grow
+Owl - See every pet near you find the rarest
+LOW BREEZE
+Paper Crane - 6s of free flying (no stamina)
+MEADOW AIR
+Flying pig - Find the rarest pet even far away
