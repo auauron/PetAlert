@@ -2113,8 +2113,7 @@ class Rejoiner:
         stuck = state == "ok" and is_disconnect_box(disconnect)
         if not s.rejoin or (state == "ok" and not stuck) or state == "minimized":
             if state == "ok" and not stuck and self.tries:
-                print(f"{stamp()} Rejoined the game.")
-                self.w.status(s, "ok", "Rejoined the server")
+                print(f"{stamp()} Rejoined the game.")  # (not posted to Discord - you asked for quiet)
             if state == "ok" and not stuck:
                 self.down_since, self.tries, self.waiting_noted = None, 0, False
             return None
@@ -2133,9 +2132,6 @@ class Rejoiner:
         self.last_try = now
         why = "got disconnected" if stuck else "closed"
         print(f"{stamp()} Roblox {why} - reopening it and joining the game again (try {self.tries}).")
-        self.w.status(s, "warn", "Rejoining the server",
-                      f"Roblox {'disconnected' if stuck else 'closed'}."
-                      f"{'' if self.tries == 1 else f' Attempt {self.tries}.'}")
         if stuck:
             self.close(hwnd)
         try:
@@ -4049,7 +4045,7 @@ class Watcher:
         """problem: None when all is fine, else a short title ('Roblox is closed')."""
         now = self.now()
         if problem != self.problem:
-            if problem is None and self.problem_warned:
+            if problem is None and self.problem_warned and not s.rejoin:
                 self.status(s, "ok", "Monitoring resumed", "Roblox is visible again.")
             self.problem, self.problem_since, self.problem_warned = problem, now, False
             self.problem_detail = detail
@@ -4057,14 +4053,14 @@ class Watcher:
                 print(f"{stamp()} {problem}. {detail}")
         elif problem and not self.problem_warned and now - self.problem_since >= 60:
             self.problem_warned = True
-            self.status(s, "warn", problem, self.problem_detail)
+            if not s.rejoin:  # with auto-rejoin on, Roblox closing is part of rejoining: no post
+                self.status(s, "warn", problem, self.problem_detail)
 
     def set_disconnect(self, s, text):
         if text and not self.disconnect_text:
-            print(f"{stamp()} Roblox shows a disconnect message: {text}")
-            self.status(s, "warn", "Roblox disconnected", f"“{text[:200]}”")
+            print(f"{stamp()} Roblox shows a disconnect message: {text}")  # log only, not Discord
         elif not text and self.disconnect_text:
-            self.status(s, "ok", "Disconnect cleared")
+            print(f"{stamp()} The disconnect message is gone.")
         self.disconnect_text = text
 
 
