@@ -3700,8 +3700,9 @@ class Watcher:
             return f"⭐ **{name}**{note} appeared in **{sp.place}**!  ({reason})  `{t}`"
         return f"`{t}` {COLOR_EMOJI.get(sp.color, '')} **{name}**{note} — {sp.place}"
 
-    def alert_card(self, sp, tier, reason, roles):
-        """(message text, card) for a ping or a wanted pet, laid out like the big notifier bots."""
+    def alert_card(self, sp, tier, reason, roles, everyone=True):
+        """(message text, card) for a ping or a wanted pet, laid out like the big notifier bots.
+        everyone: with no role to ping, ping @everyone (off when pet roles are in use)."""
         unread = not sp.confident and reason.startswith("unreadable")
         if unread:
             read = " / ".join(sp.readings) or "nothing"
@@ -3723,8 +3724,8 @@ class Watcher:
             lines.append(f"\U0001f3a8 **Name color:** {COLOR_EMOJI.get(sp.color, '')} {sp.color}")
         lines.append(f"⏱️ **Spawned:** <t:{int(time.time())}:R>")
         if tier == "priority":
-            who = " ".join(f"<@&{r}>" for r in roles) if roles else "@everyone"
-            content = f"{who} \U0001f6a8 {text}"
+            who = " ".join(f"<@&{r}>" for r in roles) if roles else ("@everyone" if everyone else "")
+            content = f"{who} \U0001f6a8 {text}".lstrip()
         else:
             content = f"⭐ {text}  ({reason})"
         card = {"title": title, "description": "\n".join(lines), "color": COLOR_BAR.get(sp.color, 0x5865F2),
@@ -3748,13 +3749,15 @@ class Watcher:
             except OSError:
                 pic = None
         if tier in ("priority", "want"):
-            content, embed = self.alert_card(sp, tier, reason, roles)
+            # With pet roles on, only the people who picked a pet get pinged - never @everyone.
+            everyone = not s.roles
+            content, embed = self.alert_card(sp, tier, reason, roles, everyone=everyone)
             if pic:
                 embed["thumbnail"] = {"url": "attachment://" + files[0][0]}
             if screenshot and self.last_full is not None:
                 files.append(("game.jpg", jpeg_bytes(self.last_full)))
                 embed["image"] = {"url": "attachment://game.jpg"}
-            ping = tier == "priority" and not roles
+            ping = tier == "priority" and not roles and everyone
             self.discord.post(s.discord, content, ping=ping, roles=roles if tier == "priority" else (),
                               embed=embed, files=files, fallback=content)
             return {"card": True}
